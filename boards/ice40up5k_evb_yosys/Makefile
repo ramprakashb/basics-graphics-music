@@ -1,6 +1,6 @@
 PCF = board_specific.pcf
-DEVICE = 8k
-PACKAGE = ct256
+DEVICE = 5k
+PACKAGE = up5k
 FLASH_METHOD := $(shell cat flash_method 2> /dev/null)
 
 .PHONY: clean
