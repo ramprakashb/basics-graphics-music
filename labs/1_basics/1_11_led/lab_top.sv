@@ -4,7 +4,7 @@ module lab_top
 (
  input        clk,
  input        key, 
- output logic led,
+ output logic led
  );
 
    assign led = key;

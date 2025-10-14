@@ -1,49 +1,64 @@
-# set_io CLK J3 ### 100MHz crystal oscillator
+# 12 MHz clock
 set_io -nowarn CLK        35
 
-set_io -nowarn LED[0]     26
+# RS232
+set_io -nowarn RX          6
+set_io -nowarn TX          9
 
-set_io -nowarn KEY[0]      10
+# LEDs and Button
+set_io -nowarn BTN_N      10
+set_io -nowarn LEDR_N     11
+set_io -nowarn LEDG_N     37
 
-# set_io KEY[0] K11
-# set_io KEY[1] P13
-# set_io KEY[2] R15 ### Connected to PIO01_01 - JTAG_TMS is used as RST
+# RGB LED Driver
+set_io -nowarn LED_RED_N  39
+set_io -nowarn LED_GRN_N  40
+set_io -nowarn LED_BLU_N  41
 
-# set_io LED[0] M12
-# set_io LED[1] R16
+# SPI Flash
+set_io -nowarn FLASH_SCK  15
+set_io -nowarn FLASH_SSB  16
+set_io -nowarn FLASH_IO0  14
+set_io -nowarn FLASH_IO1  17
+set_io -nowarn FLASH_IO2  12
+set_io -nowarn FLASH_IO3  13
 
-# set_io SW[0] R1 ### Connected to PIO3_50
-# set_io SW[1] N4 ### Connected to PIO3_51
+# PMOD 1A
+set_io -nowarn P1A1        4
+set_io -nowarn P1A2        2
+set_io -nowarn P1A3       47
+set_io -nowarn P1A4       45
+set_io -nowarn P1A7        3
+set_io -nowarn P1A8       48
+set_io -nowarn P1A9       46
+set_io -nowarn P1A10      44
 
-# set_io GPIO[0] E4 ### Connected to PIO3_00
-# set_io GPIO[1] B2 ### Connected to PIO3_01
-# set_io GPIO[2] F5 ### Connected to PIO3_02
-# set_io GPIO[3] B1 ### Connected to PIO3_03
-# set_io GPIO[4] C1 ### Connected to PIO3_04
-# set_io GPIO[5] C2 ### Connected to PIO3_05
-# set_io GPIO[6] F4 ### Connected to PIO3_06
-# set_io GPIO[7] D2 ### Connected to PIO3_07
-# set_io GPIO[8] G5 ### Connected to PIO3_08
-# set_io GPIO[9] D1 ### Connected to PIO3_09
-# set_io GPIO[10] G4 ### Connected to PIO3_10
-# set_io GPIO[11] E3 ### Connected to PIO3_11
+# PMOD 1B
+set_io -nowarn P1B1       43
+set_io -nowarn P1B2       38
+set_io -nowarn P1B3       34
+set_io -nowarn P1B4       31
+set_io -nowarn P1B7       42
+set_io -nowarn P1B8       36
+set_io -nowarn P1B9       32
+set_io -nowarn P1B10      28
 
-# set_io UART_RX H1 ### Connected to PIO3_27
-# set_io UART_TX J2 ### Connected to PIO3_28
+# PMOD 2
+set_io -nowarn P2_1       27
+set_io -nowarn P2_2       25
+set_io -nowarn P2_3       21
+set_io -nowarn P2_4       19
+set_io -nowarn P2_7       26
+set_io -nowarn P2_8       23
+set_io -nowarn P2_9       20
+set_io -nowarn P2_10      18
 
-# set_io VGA_HS G1 ### Connected to PIO3_25
-# set_io VGA_VS J5 ### Connected to PIO3_24
-
-# set_io VGA_R[0] H2 ### Connected to PIO3_23
-# set_io VGA_R[1] J4 ### Connected to PIO3_22
-# set_io VGA_R[2] G2 ### Connected to PIO3_21
-# set_io VGA_R[3] H4 ### Connected to PIO3_20
-# set_io VGA_G[0] F1 ### Connected to PIO3_19
-# set_io VGA_G[1] H6 ### Connected to PIO3_18
-# set_io VGA_G[2] F2 ### Connected to PIO3_17
-# set_io VGA_G[3] H3 ### Connected to PIO3_16
-# set_io VGA_B[0] F3 ### Connected to PIO3_15
-# set_io VGA_B[1] G3 ### Connected to PIO3_14
-# set_io VGA_B[2] E2 ### Connected to PIO3_13
-# set_io VGA_B[3] H5 ### Connected to PIO3_12
-
+# LEDs and Buttons (PMOD 2)
+set_io -nowarn LED1       27
+set_io -nowarn LED2       25
+set_io -nowarn LED3       21
+set_io -nowarn BTN2       19
+set_io -nowarn LED5       26
+set_io -nowarn LED4       23
+set_io -nowarn BTN1       20
+set_io -nowarn BTN3       18

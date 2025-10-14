@@ -1,6 +1,6 @@
 PCF = board_specific.pcf
 DEVICE = 5k
-PACKAGE = up5k
+PACKAGE = sg48
 FLASH_METHOD := $(shell cat flash_method 2> /dev/null)
 
 .PHONY: clean
@@ -33,7 +33,7 @@ fw: $(NAME).bin
 
 $(NAME).bin: $(PCF) $(DEPS)
 	yosys -p "verilog_defaults -add -I$(subst :, -I,$(INC))" $(READ_VERILOG) -p "synth_ice40 -noabc9 -blif $(NAME).blif -top board_specific_top" -p "write_json $(NAME).json"
-	nextpnr-ice40 --hx$(DEVICE) --package $(PACKAGE) --json $(NAME).json --pcf $(PCF) --pcf-allow-unconstrained --asc $(NAME).asc
+	nextpnr-ice40 --up$(DEVICE) --package $(PACKAGE) --json $(NAME).json --pcf $(PCF) --pcf-allow-unconstrained --asc $(NAME).asc
 	icepack -s $(NAME).asc $(NAME).bin
 
 
@@ -48,7 +48,7 @@ gui: $(PCF) $(DEPS)
 	fi
 	@echo "Generating SVGs with routing and placement..."
 	netlistsvg -o $(NAME).svg $(NAME).json
-	nextpnr-ice40 --hx$(DEVICE) --package $(PACKAGE) --json $(NAME).json --pcf $(PCF) --pcf-allow-unconstrained --asc $(NAME).asc --placed-svg $(NAME)-placed.svg --routed-svg $(NAME)-routed.svg
+	nextpnr-ice40 --up$(DEVICE) --package $(PACKAGE) --json $(NAME).json --pcf $(PCF) --pcf-allow-unconstrained --asc $(NAME).asc --placed-svg $(NAME)-placed.svg --routed-svg $(NAME)-routed.svg
 	@if [ -f "`which firefox`" ]; then \
 		firefox $(NAME).svg $(NAME)-placed.svg $(NAME)-routed.svg $(NAME).*pdf; \
 	else \
