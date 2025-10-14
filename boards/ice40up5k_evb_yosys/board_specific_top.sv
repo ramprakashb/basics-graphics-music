@@ -6,8 +6,8 @@ module board_specific_top
   parameter clk_mhz = 20,
             pixel_mhz = 20,
   
-            w_key   = 3,
-            w_led   = 5,
+            w_key   = 1,
+            w_led   = 1,
   
             screen_width  = 640,
             screen_height = 480,
@@ -22,31 +22,32 @@ module board_specific_top
 )
 (
  input  CLK,
- input  KEY,
- output LED,
- output P1A1,
+ input  BTN_N,
+ output LEDR_N,
  // PMOD 1A
- output  P1A1,
- output  P1A2,
- output  P1A3,
- output  P1A4,
- output  P1A7,
- output  P1A8,
- output  P1A9,
- output  P1A10,
+ output P1A1,
+ output P1A2,
+ output P1A3,
+ output P1A4,
+ output P1A7,
+ output P1A8,
+ output P1A9,
+ output P1A10,
 
  // PMOD 1B
- output  P1B1,
- output  P1B2,
- output  P1B3,
- output  P1B4,
- output  P1B7,
- output  P1B8,
- output  P1B9,
- output  P1B10
+ output P1B1,
+ output P1B2,
+ output P1B3,
+ output P1B4,
+ output P1B7,
+ output P1B8,
+ output P1B9,
+ output P1B10
 );
    wire clk;
    wire lab_led;
+   wire lab_key;
+   
    wire rst;
    wire Vsync;
    assign P1B2 = Vsync;
@@ -107,20 +108,18 @@ module board_specific_top
      .w_red         ( w_red          ),
      .w_green       ( w_green        ),
      .w_blue        ( w_blue         )
-     
      )
      i_lab_top
      (
       .clk      ( clk       ),
       .key      ( lab_key   ),
+
+      .x        ( x         ),
+      .y        ( y         ),
       .led      ( lab_led   ),
-
-      .x             ( x              ),
-      .y             ( y              ),
-
-      .red           ( red            ),
-      .green         ( green          ),
-      .blue          ( blue           )
+      .red      ( red       ),
+      .green    ( green     ),
+      .blue     ( blue      )
       );
 
    wire [9:0] x10; assign x = x10;
@@ -144,7 +143,7 @@ module board_specific_top
       );
 
 
-   assign lab_key =  KEY;
-   assign LED = lab_led;
+   assign lab_key =  ~ BTN_N;
+   assign LEDR_N = ~ lab_led;
    
 endmodule
